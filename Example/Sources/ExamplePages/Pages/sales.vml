@@ -1,0 +1,18 @@
+<VStack alignment="leading" style="padding()">
+    <Text style="font(.title2).bold()">This week</Text>
+    <Text style="foregroundStyle(.secondary)">Above the goal every day</Text>
+    <Chart style="chartYAxis(content: :money).chartLegend(position: .top)">
+        <BarMark x:label="Day" x:value="Mon" y:label="Sales" y:value="1240" style='foregroundStyle(by: .value("Shop", "Lisbon"))' />
+        <BarMark x:label="Day" x:value="Tue" y:label="Sales" y:value="1580" style='foregroundStyle(by: .value("Shop", "Lisbon"))' />
+        <BarMark x:label="Day" x:value="Wed" y:label="Sales" y:value="1320" style='foregroundStyle(by: .value("Shop", "Lisbon"))' />
+        <BarMark x:label="Day" x:value="Thu" y:label="Sales" y:value="1910" style='foregroundStyle(by: .value("Shop", "Lisbon"))' />
+        <BarMark x:label="Day" x:value="Fri" y:label="Sales" y:value="2350" style='foregroundStyle(by: .value("Shop", "Lisbon"))' />
+        <BarMark x:label="Day" x:value="Mon" y:label="Sales" y:value="860" style='foregroundStyle(by: .value("Shop", "Porto"))' />
+        <BarMark x:label="Day" x:value="Tue" y:label="Sales" y:value="940" style='foregroundStyle(by: .value("Shop", "Porto"))' />
+        <BarMark x:label="Day" x:value="Wed" y:label="Sales" y:value="1120" style='foregroundStyle(by: .value("Shop", "Porto"))' />
+        <BarMark x:label="Day" x:value="Thu" y:label="Sales" y:value="1050" style='foregroundStyle(by: .value("Shop", "Porto"))' />
+        <BarMark x:label="Day" x:value="Fri" y:label="Sales" y:value="1490" style='foregroundStyle(by: .value("Shop", "Porto"))' />
+        <RuleMark y:label="Goal" y:value="2000" style="foregroundStyle(.orange).lineStyle(StrokeStyle(lineWidth: 2, dash: [5, 4]))" />
+        <AxisMarks template="money" values="0,1000,2000,3000,4000" format="currency" currencyCode="EUR" format:fractionLength="0" />
+    </Chart>
+</VStack>

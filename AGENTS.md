@@ -9,6 +9,7 @@
 - **All names are those of Swift Charts.** Invent none, neither elements nor attributes, modifiers or events.
 - **A page must never end the app.** Swift Charts ends it over a scale that cannot show its values, and never comes back from millions of grid lines, so `ChartData` looks at the values first. Try such a value in a process with a limit for its time and its memory first.
 - **What concerns a scale or an axis is only noted by its modifier.** The chart applies it together with its marks (`ChartSetup`). Otherwise there would be a moment with the new values and the old scale.
+- **The pictures in the README are real ones**, and the page next to them is the one in `Example/Sources/ExamplePages/Pages`. Take them again when something looks different, and look at each before you commit it.
 
 ## Commands
 
@@ -16,4 +17,6 @@
 swift test                                    # Run the tests on a Mac, with the newest commit of the client
 FYRE_SWIFTUI=../fyre-swiftui swift test       # The same with a client on this computer
 ./scripts/lint.sh                             # Check the code with SwiftLint. --fix repairs most of it
+./scripts/screenshots.sh                      # Take the pictures of the README again, in simulators and in a window that nobody sees
+./scripts/xcode-project.sh                    # Make the Xcode project of the example app again, after a change in Example/project.yml
 ```

@@ -1,0 +1,19 @@
+<VStack alignment="leading" style="padding()">
+    <Text style="font(.title2).bold()">Visitors today</Text>
+    <Text style="foregroundStyle(.secondary)">Choose an hour in the chart</Text>
+    <Chart hour="14" style="chartXSelection(value: attr(hour)).chartXScale(domain: 9...18).chartYScale(domain: 0...100)">
+        <LineMark x:label="Hour" x:value="9" y:label="Visitors" y:value="12" style="interpolationMethod(.monotone).symbol(.circle)" />
+        <LineMark x:label="Hour" x:value="10" y:label="Visitors" y:value="28" style="interpolationMethod(.monotone).symbol(.circle)" />
+        <LineMark x:label="Hour" x:value="11" y:label="Visitors" y:value="41" style="interpolationMethod(.monotone).symbol(.circle)" />
+        <LineMark x:label="Hour" x:value="12" y:label="Visitors" y:value="67" style="interpolationMethod(.monotone).symbol(.circle)" />
+        <LineMark x:label="Hour" x:value="13" y:label="Visitors" y:value="58" style="interpolationMethod(.monotone).symbol(.circle)" />
+        <LineMark x:label="Hour" x:value="14" y:label="Visitors" y:value="73" style="interpolationMethod(.monotone).symbol(.circle)" />
+        <LineMark x:label="Hour" x:value="15" y:label="Visitors" y:value="62" style="interpolationMethod(.monotone).symbol(.circle)" />
+        <LineMark x:label="Hour" x:value="16" y:label="Visitors" y:value="49" style="interpolationMethod(.monotone).symbol(.circle)" />
+        <LineMark x:label="Hour" x:value="17" y:label="Visitors" y:value="35" style="interpolationMethod(.monotone).symbol(.circle)" />
+        <LineMark x:label="Hour" x:value="18" y:label="Visitors" y:value="18" style="interpolationMethod(.monotone).symbol(.circle)" />
+        <RuleMark x:label="Chosen" x:value="14" style="foregroundStyle(.orange).annotation(position: .top, overflowResolution: .init(x: .fit(to: .chart), y: .fit(to: .chart)), content: :chosen)">
+            <Text template="chosen" style="font(.headline).padding(6).background(.background, in: .rect(cornerRadius: 8))">73 visitors at 14:00</Text>
+        </RuleMark>
+    </Chart>
+</VStack>

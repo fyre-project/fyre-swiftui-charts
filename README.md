@@ -12,6 +12,43 @@ An add-on for [Fyre SwiftUI](https://github.com/fyre-project/fyre-swiftui) that 
 
 A page can use the `<Chart>` of Swift Charts then, with its marks, axes, scales and modifiers, on iPhone, iPad, Mac, Apple TV, Apple Watch and Apple Vision Pro.
 
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/images/sales-iphone-dark.jpg" />
+    <img alt="The sales of two shops in a bar chart, on an iPhone" src="docs/images/sales-iphone.jpg" width="18%" />
+  </picture>
+  <img alt="The sales of two shops in a bar chart, on an iPad" src="docs/images/sales-ipad.jpg" width="27%" />
+  <img alt="The sales of two shops in a bar chart, on a Mac" src="docs/images/sales-mac.jpg" width="53%" />
+</p>
+<p align="center">
+  <img alt="The sales of two shops in a bar chart, on an Apple TV" src="docs/images/sales-tv.jpg" width="39%" />
+  <img alt="The sales of two shops in a bar chart, on an Apple Vision Pro" src="docs/images/sales-vision.jpg" width="39%" />
+  <img alt="The sales of two shops in a bar chart, on an Apple Watch" src="docs/images/sales-watch.jpg" width="18%" />
+</p>
+
+One page draws all of these, with the views of each system:
+
+```vml
+<VStack alignment="leading" style="padding()">
+    <Text style="font(.title2).bold()">This week</Text>
+    <Text style="foregroundStyle(.secondary)">Above the goal every day</Text>
+    <Chart style="chartYAxis(content: :money).chartLegend(position: .top)">
+        <BarMark x:label="Day" x:value="Mon" y:label="Sales" y:value="1240" style='foregroundStyle(by: .value("Shop", "Lisbon"))' />
+        <BarMark x:label="Day" x:value="Tue" y:label="Sales" y:value="1580" style='foregroundStyle(by: .value("Shop", "Lisbon"))' />
+        <BarMark x:label="Day" x:value="Wed" y:label="Sales" y:value="1320" style='foregroundStyle(by: .value("Shop", "Lisbon"))' />
+        <BarMark x:label="Day" x:value="Thu" y:label="Sales" y:value="1910" style='foregroundStyle(by: .value("Shop", "Lisbon"))' />
+        <BarMark x:label="Day" x:value="Fri" y:label="Sales" y:value="2350" style='foregroundStyle(by: .value("Shop", "Lisbon"))' />
+        <BarMark x:label="Day" x:value="Mon" y:label="Sales" y:value="860" style='foregroundStyle(by: .value("Shop", "Porto"))' />
+        <BarMark x:label="Day" x:value="Tue" y:label="Sales" y:value="940" style='foregroundStyle(by: .value("Shop", "Porto"))' />
+        <BarMark x:label="Day" x:value="Wed" y:label="Sales" y:value="1120" style='foregroundStyle(by: .value("Shop", "Porto"))' />
+        <BarMark x:label="Day" x:value="Thu" y:label="Sales" y:value="1050" style='foregroundStyle(by: .value("Shop", "Porto"))' />
+        <BarMark x:label="Day" x:value="Fri" y:label="Sales" y:value="1490" style='foregroundStyle(by: .value("Shop", "Porto"))' />
+        <RuleMark y:label="Goal" y:value="2000" style="foregroundStyle(.orange).lineStyle(StrokeStyle(lineWidth: 2, dash: [5, 4]))" />
+        <AxisMarks template="money" values="0,1000,2000,3000,4000" format="currency" currencyCode="EUR" format:fractionLength="0" />
+    </Chart>
+</VStack>
+```
+
 ## Quick Start
 
 You need an app that already shows its pages with Fyre SwiftUI. Its [Quick Start](https://github.com/fyre-project/fyre-swiftui#quick-start) makes one.
@@ -110,14 +147,36 @@ There are `chartXScale`, `chartYScale`, `chartForegroundStyleScale`, `chartSymbo
 An attribute of the `<Chart>` says what is chosen. When the user touches the chart, the page hears `change` with the new value, and writes it into the attribute if it agrees:
 
 ```vml
-<Chart day="Monday" style="chartXSelection(value: attr(day))">
-    <BarMark x:label="Day" x:value="Monday" y:label="Orders" y:value="12" />
-    <BarMark x:label="Day" x:value="Tuesday" y:label="Orders" y:value="19" />
-</Chart>
+<VStack alignment="leading" style="padding()">
+    <Text style="font(.title2).bold()">Visitors today</Text>
+    <Text style="foregroundStyle(.secondary)">Choose an hour in the chart</Text>
+    <Chart hour="14" style="chartXSelection(value: attr(hour)).chartXScale(domain: 9...18).chartYScale(domain: 0...100)">
+        <LineMark x:label="Hour" x:value="9" y:label="Visitors" y:value="12" style="interpolationMethod(.monotone).symbol(.circle)" />
+        <LineMark x:label="Hour" x:value="10" y:label="Visitors" y:value="28" style="interpolationMethod(.monotone).symbol(.circle)" />
+        <LineMark x:label="Hour" x:value="11" y:label="Visitors" y:value="41" style="interpolationMethod(.monotone).symbol(.circle)" />
+        <LineMark x:label="Hour" x:value="12" y:label="Visitors" y:value="67" style="interpolationMethod(.monotone).symbol(.circle)" />
+        <LineMark x:label="Hour" x:value="13" y:label="Visitors" y:value="58" style="interpolationMethod(.monotone).symbol(.circle)" />
+        <LineMark x:label="Hour" x:value="14" y:label="Visitors" y:value="73" style="interpolationMethod(.monotone).symbol(.circle)" />
+        <LineMark x:label="Hour" x:value="15" y:label="Visitors" y:value="62" style="interpolationMethod(.monotone).symbol(.circle)" />
+        <LineMark x:label="Hour" x:value="16" y:label="Visitors" y:value="49" style="interpolationMethod(.monotone).symbol(.circle)" />
+        <LineMark x:label="Hour" x:value="17" y:label="Visitors" y:value="35" style="interpolationMethod(.monotone).symbol(.circle)" />
+        <LineMark x:label="Hour" x:value="18" y:label="Visitors" y:value="18" style="interpolationMethod(.monotone).symbol(.circle)" />
+        <RuleMark x:label="Chosen" x:value="14" style="foregroundStyle(.orange).annotation(position: .top, overflowResolution: .init(x: .fit(to: .chart), y: .fit(to: .chart)), content: :chosen)">
+            <Text template="chosen" style="font(.headline).padding(6).background(.background, in: .rect(cornerRadius: 8))">73 visitors at 14:00</Text>
+        </RuleMark>
+    </Chart>
+</VStack>
 ```
 
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/images/visitors-iphone-dark.jpg" />
+    <img alt="A line chart with a chosen hour" src="docs/images/visitors-iphone.jpg" width="30%" />
+  </picture>
+</p>
+
 - `chartXSelection`, `chartYSelection` and `chartAngleSelection` do that. The first two also have `range`, whose value is a list with the first and the last one, such as `["Monday", "Friday"]`. No automatic test chooses a range yet, so try that by hand before you count on it.
-- With `chartScrollableAxes(.horizontal)` and `chartXVisibleDomain(length: 7)`, the user can scroll. `chartScrollPosition(x: attr(day))` works the same way, but the chart does not wait for the page. `chartScrollPosition(initialX: 20)` only says where it begins.
+- With `chartScrollableAxes(.horizontal)` and `chartXVisibleDomain(length: 7)`, the user can scroll. `chartScrollPosition(x: attr(hour))` works the same way, but the chart does not wait for the page. `chartScrollPosition(initialX: 20)` only says where it begins.
 
 ## Limits
 
