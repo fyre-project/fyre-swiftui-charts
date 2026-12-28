@@ -13,10 +13,13 @@
 		697E89D0D1B0A7F3DE6896A7 /* ChartTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 05EB31C25A0913938C988627 /* ChartTests.swift */; };
 		85832E9EB068A8B91FE8D8CF /* ExamplePages in Frameworks */ = {isa = PBXBuildFile; productRef = B1EF8709DD6A2B79E0A4489A /* ExamplePages */; };
 		9493A4E3DCAA8D1919C9D05C /* TestHost.swift in Sources */ = {isa = PBXBuildFile; fileRef = 113D3FF2632CAFCBE61D57ED /* TestHost.swift */; };
+		A1644DA2160AF3C4E8106F99 /* ExamplePages in Frameworks */ = {isa = PBXBuildFile; productRef = AB87807AF82FBBD737BC1BDC /* ExamplePages */; };
 		AA9722AB2950580D09BCD856 /* ExamplePages in Frameworks */ = {isa = PBXBuildFile; productRef = 2ED716EE01A3609F1B27C7E7 /* ExamplePages */; };
 		B9D476F005B8B6BC1AE39843 /* ReadmeTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 72807657A0B59E9EB7E97824 /* ReadmeTests.swift */; };
+		BF80044A8CB21DA0929F6677 /* RangeUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D5BEC5441ABA55ADB7A4900D /* RangeUITests.swift */; };
 		D650B54FB3C41712549F040C /* ExampleApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 240A446D27DD49CDA306BC54 /* ExampleApp.swift */; };
 		D9582BB809E976750FEEB608 /* ExamplePage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9D5EDC2C09AC8CBC97397CC6 /* ExamplePage.swift */; };
+		D9BD2F268E25520A9D0BE1FA /* RangeTestApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C984486BDB633C48D38065A /* RangeTestApp.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -27,6 +30,13 @@
 			remoteGlobalIDString = F24FFE15D288828ADE26C763;
 			remoteInfo = TestHost;
 		};
+		E24378992EB443A8A4245F16 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = CA8E1E974698BC95958F017F /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 7987250E6B29C8CEFC5080A2;
+			remoteInfo = RangeTest;
+		};
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
@@ -35,10 +45,14 @@
 		113D3FF2632CAFCBE61D57ED /* TestHost.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TestHost.swift; sourceTree = "<group>"; };
 		240A446D27DD49CDA306BC54 /* ExampleApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExampleApp.swift; sourceTree = "<group>"; };
 		54593901A11F7B784DB9BA61 /* ExampleWatch.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = ExampleWatch.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		6D19DE282D8E7CB9B7BD513D /* RangeUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = RangeUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		72807657A0B59E9EB7E97824 /* ReadmeTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReadmeTests.swift; sourceTree = "<group>"; };
 		776B89D4BD80A7A6F2325CAF /* TestHost.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = TestHost.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		7C984486BDB633C48D38065A /* RangeTestApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RangeTestApp.swift; sourceTree = "<group>"; };
 		9CC1B330A2766A343EF0B6C6 /* Example */ = {isa = PBXFileReference; lastKnownFileType = folder; name = Example; path = .; sourceTree = SOURCE_ROOT; };
 		9D5EDC2C09AC8CBC97397CC6 /* ExamplePage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExamplePage.swift; sourceTree = "<group>"; };
+		C9F98509387F8CB50F204691 /* RangeTest.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = RangeTest.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		D5BEC5441ABA55ADB7A4900D /* RangeUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RangeUITests.swift; sourceTree = "<group>"; };
 		DE027CB86BBC3298512FBBF1 /* PictureTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PictureTests.swift; sourceTree = "<group>"; };
 		F6FE7BF0248FC2FF22A10D63 /* Example.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Example.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
@@ -68,6 +82,14 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		74A652EA04123B9146F4FB89 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A1644DA2160AF3C4E8106F99 /* ExamplePages in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
@@ -93,6 +115,8 @@
 				F6FE7BF0248FC2FF22A10D63 /* Example.app */,
 				54593901A11F7B784DB9BA61 /* ExampleWatch.app */,
 				02A03A76EBA7C75F42AA5542 /* FyreChartsTests.xctest */,
+				C9F98509387F8CB50F204691 /* RangeTest.app */,
+				6D19DE282D8E7CB9B7BD513D /* RangeUITests.xctest */,
 				776B89D4BD80A7A6F2325CAF /* TestHost.app */,
 			);
 			name = Products;
@@ -113,6 +137,8 @@
 				2B973ACEA989A537D7163F6F /* App */,
 				51379E0C3685E0E35FDB22F4 /* fyre-swiftui-charts */,
 				12B9A666C278AB8CB5B6FA33 /* Packages */,
+				C18B4D41060D8650E04D714A /* RangeTest */,
+				F4AD3CE7024448CFADE6F4CB /* RangeUITests */,
 				C57CC050ECA4684A53021AAE /* TestHost */,
 				3031F8ABC084F8D43CC56342 /* Products */,
 			);
@@ -137,12 +163,28 @@
 			path = Tests;
 			sourceTree = "<group>";
 		};
+		C18B4D41060D8650E04D714A /* RangeTest */ = {
+			isa = PBXGroup;
+			children = (
+				7C984486BDB633C48D38065A /* RangeTestApp.swift */,
+			);
+			path = RangeTest;
+			sourceTree = "<group>";
+		};
 		C57CC050ECA4684A53021AAE /* TestHost */ = {
 			isa = PBXGroup;
 			children = (
 				113D3FF2632CAFCBE61D57ED /* TestHost.swift */,
 			);
 			path = TestHost;
+			sourceTree = "<group>";
+		};
+		F4AD3CE7024448CFADE6F4CB /* RangeUITests */ = {
+			isa = PBXGroup;
+			children = (
+				D5BEC5441ABA55ADB7A4900D /* RangeUITests.swift */,
+			);
+			path = RangeUITests;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -187,6 +229,25 @@
 			productReference = 54593901A11F7B784DB9BA61 /* ExampleWatch.app */;
 			productType = "com.apple.product-type.application";
 		};
+		7987250E6B29C8CEFC5080A2 /* RangeTest */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = DD15376CC9B6B60811FC6410 /* Build configuration list for PBXNativeTarget "RangeTest" */;
+			buildPhases = (
+				C7FBBEEE61AFE0442A6D55FD /* Sources */,
+				74A652EA04123B9146F4FB89 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = RangeTest;
+			packageProductDependencies = (
+				AB87807AF82FBBD737BC1BDC /* ExamplePages */,
+			);
+			productName = RangeTest;
+			productReference = C9F98509387F8CB50F204691 /* RangeTest.app */;
+			productType = "com.apple.product-type.application";
+		};
 		9878B5EABC7D83477291BAFC /* Example */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = 2557384DB91FFBC8B78A3DC4 /* Build configuration list for PBXNativeTarget "Example" */;
@@ -205,6 +266,24 @@
 			productName = Example;
 			productReference = F6FE7BF0248FC2FF22A10D63 /* Example.app */;
 			productType = "com.apple.product-type.application";
+		};
+		DC551850D37195A5024FA2A6 /* RangeUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 95F0137BDE9473E447F23228 /* Build configuration list for PBXNativeTarget "RangeUITests" */;
+			buildPhases = (
+				4CB9EA7414E7A63C90F6E4C7 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				2497801230772DE946CAD7EC /* PBXTargetDependency */,
+			);
+			name = RangeUITests;
+			packageProductDependencies = (
+			);
+			productName = RangeUITests;
+			productReference = 6D19DE282D8E7CB9B7BD513D /* RangeUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
 		};
 		F24FFE15D288828ADE26C763 /* TestHost */ = {
 			isa = PBXNativeTarget;
@@ -238,8 +317,15 @@
 					79613C14E2811EC12DC0C3B8 = {
 						ProvisioningStyle = Automatic;
 					};
+					7987250E6B29C8CEFC5080A2 = {
+						ProvisioningStyle = Automatic;
+					};
 					9878B5EABC7D83477291BAFC = {
 						ProvisioningStyle = Automatic;
+					};
+					DC551850D37195A5024FA2A6 = {
+						ProvisioningStyle = Automatic;
+						TestTargetID = 7987250E6B29C8CEFC5080A2;
 					};
 					F24FFE15D288828ADE26C763 = {
 						ProvisioningStyle = Automatic;
@@ -266,6 +352,8 @@
 				9878B5EABC7D83477291BAFC /* Example */,
 				79613C14E2811EC12DC0C3B8 /* ExampleWatch */,
 				1B753EB3E747587BD7E9C9E7 /* FyreChartsTests */,
+				7987250E6B29C8CEFC5080A2 /* RangeTest */,
+				DC551850D37195A5024FA2A6 /* RangeUITests */,
 				F24FFE15D288828ADE26C763 /* TestHost */,
 			);
 		};
@@ -291,6 +379,14 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		4CB9EA7414E7A63C90F6E4C7 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				BF80044A8CB21DA0929F6677 /* RangeUITests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		666E06538BDEB66932E29BB2 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -307,6 +403,14 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		C7FBBEEE61AFE0442A6D55FD /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				D9BD2F268E25520A9D0BE1FA /* RangeTestApp.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
@@ -314,6 +418,11 @@
 			isa = PBXTargetDependency;
 			target = F24FFE15D288828ADE26C763 /* TestHost */;
 			targetProxy = B4514D64C710A90B814565E1 /* PBXContainerItemProxy */;
+		};
+		2497801230772DE946CAD7EC /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 7987250E6B29C8CEFC5080A2 /* RangeTest */;
+			targetProxy = E24378992EB443A8A4245F16 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
@@ -331,6 +440,22 @@
 				TARGETED_DEVICE_FAMILY = 4;
 			};
 			name = Debug;
+		};
+		311DF733EC4134394BB601A5 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = dev.fyre.charts.rangeuitests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = RangeTest;
+			};
+			name = Release;
 		};
 		398A5AFCD69E760DF19875AD /* Release */ = {
 			isa = XCBuildConfiguration;
@@ -460,6 +585,22 @@
 			};
 			name = Debug;
 		};
+		6F2C6093E7226ADE70D2AF02 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = dev.fyre.charts.rangetest;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
 		7F57E53C91431093CD9F8BFD /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -519,6 +660,22 @@
 				TARGETED_DEVICE_FAMILY = "1,2,3,7";
 			};
 			name = Release;
+		};
+		E1F3B96FF096488AC8BB11D9 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = dev.fyre.charts.rangeuitests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = RangeTest;
+			};
+			name = Debug;
 		};
 		EA11297411B600AD055CDE59 /* Release */ = {
 			isa = XCBuildConfiguration;
@@ -615,6 +772,22 @@
 			};
 			name = Debug;
 		};
+		FE52D912C0B0F50C454D9B6D /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = dev.fyre.charts.rangetest;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -641,6 +814,24 @@
 			buildConfigurations = (
 				F92DAFD0CD6CB829E820A349 /* Debug */,
 				398A5AFCD69E760DF19875AD /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		95F0137BDE9473E447F23228 /* Build configuration list for PBXNativeTarget "RangeUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				E1F3B96FF096488AC8BB11D9 /* Debug */,
+				311DF733EC4134394BB601A5 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		DD15376CC9B6B60811FC6410 /* Build configuration list for PBXNativeTarget "RangeTest" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				FE52D912C0B0F50C454D9B6D /* Debug */,
+				6F2C6093E7226ADE70D2AF02 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Debug;
@@ -678,6 +869,10 @@
 			productName = TestLibraries;
 		};
 		2ED716EE01A3609F1B27C7E7 /* ExamplePages */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = ExamplePages;
+		};
+		AB87807AF82FBBD737BC1BDC /* ExamplePages */ = {
 			isa = XCSwiftPackageProductDependency;
 			productName = ExamplePages;
 		};

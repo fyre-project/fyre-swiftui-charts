@@ -175,7 +175,7 @@ An attribute of the `<Chart>` says what is chosen. When the user touches the cha
   </picture>
 </p>
 
-- `chartXSelection`, `chartYSelection` and `chartAngleSelection` do that. The first two also have `range`, whose value is a list with the first and the last one, such as `["Monday", "Friday"]`. No automatic test chooses a range yet, so try that by hand before you count on it.
+- `chartXSelection`, `chartYSelection` and `chartAngleSelection` do that. The first two also have `range`, whose value is a list with the first and the last one, such as `[9.5, 12]`. On an iPhone or iPad, two fingers on the chart choose everything between them, and when they leave it, nothing is chosen any more. Swift Charts does that on an axis with numbers or dates, and not on one with words.
 - With `chartScrollableAxes(.horizontal)` and `chartXVisibleDomain(length: 7)`, the user can scroll. `chartScrollPosition(x: attr(hour))` works the same way, but the chart does not wait for the page. `chartScrollPosition(initialX: 20)` only says where it begins.
 
 ## Limits

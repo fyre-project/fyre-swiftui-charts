@@ -3,7 +3,7 @@
 #
 #   ./scripts/test-simulators.sh                 Build the tests, and run them on an iPhone, an Apple TV and an Apple Vision Pro
 #   ./scripts/test-simulators.sh build iphone    Only build them for one of these: iphone, tv or vision
-#   ./scripts/test-simulators.sh run iphone      Only run what is built. SUITES="ChartTests" runs only these
+#   ./scripts/test-simulators.sh run iphone      Only run what is built. SUITES="ChartTests" runs only these. RangeUITests is one, too
 #
 # Every device is a simulator of its own, "Fyre tests …", without a window. The script makes it if it is not there. SIMULATOR names another one, such as an iPad.
 set -euo pipefail
@@ -31,13 +31,22 @@ system() {
   esac
 }
 
+# A finger only moves in a UI test, and that one is for an iPhone or iPad.
+schemes() {
+  echo FyreChartsTests
+  [[ "$1" != iphone ]] || echo RangeUITests
+}
+
 build() {
-  xcodebuild -quiet -project Example/Example.xcodeproj -scheme FyreChartsTests -configuration Debug -destination "generic/platform=$(system "$1") Simulator" \
-    -derivedDataPath "$DERIVED_DATA/$1" ARCHS="$(uname -m)" build-for-testing
+  local scheme
+  for scheme in $(schemes "$1"); do
+    xcodebuild -quiet -project Example/Example.xcodeproj -scheme "$scheme" -configuration Debug -destination "generic/platform=$(system "$1") Simulator" \
+      -derivedDataPath "$DERIVED_DATA/$1" ARCHS="$(uname -m)" build-for-testing
+  done
 }
 
 run() {
-  local udid="${SIMULATOR:-}" suites=()
+  local udid="${SIMULATOR:-}" scheme suite suites failed=0
   if [[ -z "$udid" ]]; then
     case "$1" in
       iphone) udid="$(simulator "Fyre tests iPhone" "iPhone 18 Pro" iOS)" ;;
@@ -45,11 +54,21 @@ run() {
       vision) udid="$(simulator "Fyre tests Vision" "Apple Vision Pro" visionOS)" ;;
     esac
   fi
-  for suite in ${SUITES:-}; do suites+=("-only-testing:FyreChartsTests/$suite"); done
   xcrun simctl bootstatus "$udid" -b > /dev/null
   trap 'xcrun simctl shutdown "'"$udid"'" 2> /dev/null || true' EXIT
-  xcodebuild -project Example/Example.xcodeproj -scheme FyreChartsTests -destination "platform=$(system "$1") Simulator,id=$udid" \
-    -derivedDataPath "$DERIVED_DATA/$1" -parallel-testing-enabled NO ${suites[@]+"${suites[@]}"} test-without-building
+  for scheme in $(schemes "$1"); do
+    suites=()
+    for suite in ${SUITES:-}; do
+      if [[ "$suite" == RangeUITests && "$scheme" == RangeUITests || "$suite" != RangeUITests && "$scheme" != RangeUITests ]]; then
+        suites+=("-only-testing:$scheme/$suite")
+      fi
+    done
+    [[ -z "${SUITES:-}" || ${#suites[@]} -gt 0 ]] || continue
+    # The second one also runs if the first one fails.
+    xcodebuild -project Example/Example.xcodeproj -scheme "$scheme" -destination "platform=$(system "$1") Simulator,id=$udid" \
+      -derivedDataPath "$DERIVED_DATA/$1" -parallel-testing-enabled NO ${suites[@]+"${suites[@]}"} test-without-building || failed=1
+  done
+  return "$failed"
 }
 
 case "${1:-all}" in

@@ -90,6 +90,32 @@ targets:
         PRODUCT_BUNDLE_IDENTIFIER: dev.fyre.charts.tests
         TARGETED_DEVICE_FAMILY: "1,2,3,7"
 
+  # The same chart in Swift and on a page. Only a UI test moves fingers as a user does.
+  RangeTest:
+    type: application
+    platform: iOS
+    sources:
+      - path: RangeTest
+    dependencies:
+      - package: ExamplePages
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.fyre.charts.rangetest
+        INFOPLIST_KEY_UILaunchScreen_Generation: true
+        TARGETED_DEVICE_FAMILY: "1,2"
+
+  RangeUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - path: RangeUITests
+    dependencies:
+      - target: RangeTest
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.fyre.charts.rangeuitests
+        TEST_TARGET_NAME: RangeTest
+
 schemes:
   Example:
     build:
@@ -108,3 +134,12 @@ schemes:
       config: Debug
       targets:
         - FyreChartsTests
+  RangeUITests:
+    build:
+      targets:
+        RangeTest: [test]
+        RangeUITests: [test]
+    test:
+      config: Debug
+      targets:
+        - RangeUITests
